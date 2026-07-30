@@ -1,5 +1,7 @@
 # PDF Page Remover - Architecture Design
 
+> **Project context:** Architecture notes for the [PDF Page Remover](README.md), a local desktop utility. The design prioritises transparent page selection, predictable file handling, and saving to a new output file.
+
 ## Overview
 
 A desktop application for removing specific pages from PDF files. The application provides a graphical user interface for selecting PDF files, specifying pages to remove, and generating a new PDF without the selected pages.

@@ -4,7 +4,6 @@ PDF handling module for the PDF Page Remover application.
 Provides functionality for loading, manipulating, and saving PDF files.
 """
 
-import os
 from pathlib import Path
 from typing import Optional, Set, List, Tuple
 

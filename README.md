@@ -1,5 +1,9 @@
 # PDF Page Remover
 
+![PDF Page Remover project cover](assets/recruiter/cover.png)
+
+> **Portfolio lens:** A small desktop utility that prioritises a clear editing task, forgiving page-range input, and a safe save-as workflow.
+
 A simple desktop application for removing specific pages from PDF files. Built with Python and Tkinter.
 
 ## Features
@@ -18,7 +22,7 @@ A simple desktop application for removing specific pages from PDF files. Built w
 
 1. Clone or download this repository:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/YasasPalliyaguruge/page_remover.git
    cd pageremover
    ```
 
