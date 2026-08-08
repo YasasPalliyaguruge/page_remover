@@ -28,7 +28,7 @@ def parse_page_numbers(input_string: str) -> Set[int]:
         A set of unique page numbers (1-indexed).
 
     Raises:
-        PageParseError: If the input format is invalid.
+        PageParseError: If the input format is invalid or contains no pages.
 
     Examples:
         >>> parse_page_numbers("1, 2, 3")
@@ -43,7 +43,7 @@ def parse_page_numbers(input_string: str) -> Set[int]:
 
     pages: Set[int] = set()
 
-    # Split by comma to get individual parts
+    # Split by comma to get individual parts.
     parts = [part.strip() for part in input_string.split(",")]
 
     for part in parts:
@@ -51,11 +51,12 @@ def parse_page_numbers(input_string: str) -> Set[int]:
             continue
 
         if "-" in part:
-            # Handle range (e.g., "5-7")
             pages.update(_parse_range(part))
         else:
-            # Handle single page number
             pages.add(_parse_single_page(part))
+
+    if not pages:
+        raise PageParseError("No page numbers were found")
 
     return pages
 
@@ -101,8 +102,8 @@ def _parse_range(range_str: str) -> Set[int]:
 
         return set(range(start, end + 1))
 
-    except ValueError as e:
-        raise PageParseError(f"Invalid number in range: '{range_str}'") from e
+    except ValueError as exc:
+        raise PageParseError(f"Invalid number in range: '{range_str}'") from exc
 
 
 def _parse_single_page(page_str: str) -> int:
@@ -123,8 +124,8 @@ def _parse_single_page(page_str: str) -> int:
         if page < 1:
             raise PageParseError(f"Page numbers must be positive: {page}")
         return page
-    except ValueError as e:
-        raise PageParseError(f"Invalid page number: '{page_str}'") from e
+    except ValueError as exc:
+        raise PageParseError(f"Invalid page number: '{page_str}'") from exc
 
 
 def validate_page_numbers(
@@ -180,13 +181,13 @@ def format_page_list(pages: Set[int]) -> str:
     range_start = sorted_pages[0]
     range_end = sorted_pages[0]
 
-    for i in range(1, len(sorted_pages)):
-        if sorted_pages[i] == range_end + 1:
-            range_end = sorted_pages[i]
+    for page in sorted_pages[1:]:
+        if page == range_end + 1:
+            range_end = page
         else:
             ranges.append((range_start, range_end))
-            range_start = sorted_pages[i]
-            range_end = sorted_pages[i]
+            range_start = page
+            range_end = page
 
     ranges.append((range_start, range_end))
 
